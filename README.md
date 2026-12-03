@@ -10,7 +10,7 @@ Requires Docker Compose. From the project root, run:
 docker compose up --build
 ```
 
-Open the wallet at [http://localhost:5173](http://localhost:5173). The API docs are at [http://localhost:8000/docs](http://localhost:8000/docs). PostgreSQL data persists in the `wallet_data` volume. Stop with `docker compose down`; use `docker compose down -v` only when you want to erase wallet data.
+Open the wallet at [http://localhost:5173](http://localhost:5173). The API docs are at [http://localhost:8000/docs](http://localhost:8000/docs). The API connects to PostgreSQL on localhost:5432 (the host's local server, not a Compose container). Stop with `docker compose down`.
 
 For local development, Compose uses a development-only JWT secret. Before exposing the service, provide a long random `JWT_SECRET` through the environment.
 

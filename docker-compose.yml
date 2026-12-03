@@ -1,0 +1,17 @@
+services:
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql://postgres:password@host.docker.internal:5432/wallet
+      CORS_ORIGINS: http://localhost:5173
+      JWT_SECRET: ${JWT_SECRET:-local-development-secret-change-before-deploying}
+    ports:
+      - "8000:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+  web:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api
