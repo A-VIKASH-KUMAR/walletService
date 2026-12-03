@@ -2,13 +2,7 @@
 
 A small wallet service with a FastAPI backend, PostgreSQL storage, and a React interface. Users register and sign in with an email and password; authenticated API requests use short lived JWT bearer tokens. Wallet balances are integer paise and transfers run inside one PostgreSQL transaction, locking both accounts in a consistent order.
 
-## Run it
 
-Requires Docker Compose. From the project root, run:
-
-```sh
-docker compose up --build
-```
 
 Open the wallet at [http://localhost:5173](http://localhost:5173). The API docs are at [http://localhost:8000/docs](http://localhost:8000/docs). The API connects to PostgreSQL on localhost:5432 (the host's local server, not a Compose container). Stop with `docker compose down`.
 
@@ -46,3 +40,18 @@ The schema declares no foreign keys or indexes. Queries use parameterized SQL th
 
 For a production version, I'd use an append-only transaction ledger and add idempotency keys. That gives transfers a durable audit trail and makes safe retries straightforward.
 # walletService
+
+# Run frontend
+```sh
+cd  frontend
+npm run dev
+```
+
+## Run it (fronend and backend need local postgres server to be setup)
+
+Requires Docker Compose. From the project root, run:
+
+```sh
+docker compose up
+go to http://localhost:5173 for frontend
+```
