@@ -54,4 +54,5 @@ Requires Docker Compose. From the project root, run:
 ```sh
 docker compose up
 go to http://localhost:5173 for frontend
+backend will e running on http://0.0.0.0:8000
 ```
